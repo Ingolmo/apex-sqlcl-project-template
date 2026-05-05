@@ -1,17 +1,37 @@
+# Example deployment manifest for the development environment.
+# This file describes an intended order only. It does not assume a
+# specific execution tool such as SQLcl, Liquibase, GitHub Actions or
+# GitLab CI.
+
 environment: dev
+connection_alias: DEV_CONN_ALIAS
+apex_workspace: MY_WORKSPACE
+apex_application_id: APEX_APP_ID
 
 steps:
+  - name: pre-deploy-checks
+    path: deploy/pre_deploy
+    description: Run environment, connection and readiness checks before making changes.
+
   - name: deploy-data-schema-core
     path: db/data/core
     description: Deploy core database objects for the data schema.
+
+  - name: deploy-data-schema-seed
+    path: db/data/seed
+    description: Deploy non-sensitive reference data required by the application.
 
   - name: deploy-app-schema-core
     path: db/app/core
     description: Deploy application schema objects.
 
+  - name: deploy-app-schema-seed
+    path: db/app/seed
+    description: Deploy non-sensitive application configuration data, if used.
+
   - name: deploy-api-schema-core
     path: db/api/core
-    description: Deploy API or ORDS-related database objects.
+    description: Deploy optional API or ORDS-related database objects, if used.
 
   - name: deploy-cross-schema-objects
     path: db/cross_schema/core
@@ -21,6 +41,10 @@ steps:
     path: apex/core/f100
     description: Import the main APEX application.
 
-  - name: run-post-deploy
+  - name: apply-development-overlays
+    path: overlays/environments/dev
+    description: Apply approved non-sensitive development overlay artefacts, if used.
+
+  - name: run-post-deploy-checks
     path: deploy/post_deploy
     description: Run final validation or post-deployment scripts.

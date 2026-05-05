@@ -86,16 +86,16 @@ Recommended usage:
 
 - `db/data/`: business data model and data-owner schema objects.
 - `db/app/`: application schema objects used by the APEX application.
-- `db/api/`: API, ORDS or integration-related database objects.
+- `db/api/`: optional API, ORDS or integration-related database objects.
 - `db/cross_schema/`: grants, synonyms and dependencies between schemas.
 
 Each schema-oriented folder can be organised into:
 
 - `core/`: structural and versioned database objects.
-- `seed/`: reference data, catalogue data or initial configuration data.
-- `post_deploy/`: scripts that must run after the main deployment.
+- `seed/`: reference data, catalogue data or initial non-sensitive configuration data.
+- `post_deploy/`: scripts that may need to run after the main deployment.
 
-Example:
+Illustrative example:
 
 ```text
 db/data/core/
@@ -126,7 +126,7 @@ Recommended usage:
 - `apex/core/f200/`: optional secondary, back-office or administration application.
 - `apex/shared/`: shared APEX-related artefacts, supporting files or documentation.
 
-Application exports should be generated consistently using SQLcl or another agreed export mechanism.
+In most projects, application exports should be generated consistently using SQLcl or another agreed export mechanism.
 
 ### Overlays
 
@@ -171,7 +171,7 @@ Recommended usage:
 - `deploy/pre_deploy/`: scripts or checks to run before deployment.
 - `deploy/post_deploy/`: scripts or checks to run after deployment.
 
-Deployment manifests should make the deployment order explicit and repeatable.
+Deployment manifests can make the deployment order explicit and repeatable.
 
 A manifest can describe, for example:
 
@@ -219,16 +219,16 @@ Example variables:
 ENVIRONMENT=dev
 
 # SQLcl connection alias
-DB_CONN_ALIAS=dev_app
+DB_CONN_ALIAS=DEV_CONN_ALIAS
 
 # APEX workspace
 APEX_WORKSPACE=MY_WORKSPACE
 
 # Main APEX application ID
-APEX_APP_ID=100
+APEX_APP_ID=APEX_APP_ID
 
 # Optional secondary APEX application ID
-APEX_ADMIN_APP_ID=200
+APEX_ADMIN_APP_ID=APEX_ADMIN_APP_ID
 ```
 
 Do not store secrets in this repository.
@@ -241,12 +241,13 @@ Typical examples:
 
 ```text
 scripts/
-├─ export_apex.sh
-├─ import_apex.sh
-├─ deploy_db.sh
-├─ validate.sh
-└─ create_release.sh
+├─ export_apex.example.sh
+├─ import_apex.example.sh
+├─ deploy_db.example.sh
+└─ validate.example.sh
 ```
+
+The example scripts are safe didactic placeholders. Real project scripts may drop the `.example` suffix after the team has agreed the execution model.
 
 Scripts should be generic and parameterised through environment variables or files under `config/env/`.
 
@@ -259,10 +260,10 @@ Recommended documents:
 ```text
 docs/
 ├─ setup.md
+├─ sqlcl-workflow.md
 ├─ deployment.md
 ├─ branching-strategy.md
 ├─ release-process.md
-├─ sqlcl-workflow.md
 └─ troubleshooting.md
 ```
 
@@ -309,6 +310,7 @@ Do not commit:
 - Real customer data.
 - Customer-sensitive configuration.
 - Local `.env` files.
+- Generated deployment logs that may contain sensitive values.
 
 Use secret managers, CI/CD variables or local environment files for sensitive values.
 
