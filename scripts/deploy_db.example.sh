@@ -7,6 +7,10 @@ set -euo pipefail
 : "${DB_CONN_ALIAS:=DEV_CONN_ALIAS}"
 : "${DEPLOY_ENVIRONMENT:=dev}"
 
+echo "+------------------------------------+"
+echo "| Example: database deployment order |"
+echo "+------------------------------------+"
+echo
 echo "Database deployment example"
 echo "Environment: ${DEPLOY_ENVIRONMENT}"
 echo "Connection alias: ${DB_CONN_ALIAS}"

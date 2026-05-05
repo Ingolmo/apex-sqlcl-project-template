@@ -12,6 +12,10 @@ required_paths=(
   "docs"
 )
 
+echo "+------------------------------------+"
+echo "| Example: template structure check  |"
+echo "+------------------------------------+"
+echo
 echo "Template validation example"
 
 for path in "${required_paths[@]}"; do

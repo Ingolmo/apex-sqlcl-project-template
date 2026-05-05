@@ -8,6 +8,10 @@ set -euo pipefail
 : "${APEX_APP_ID:=APEX_APP_ID}"
 : "${APEX_EXPORT_DIR:=apex/core/f100}"
 
+echo "+--------------------------------------+"
+echo "| Example: APEX source/export command  |"
+echo "+--------------------------------------+"
+echo
 echo "APEX export example"
 echo "Connection alias: ${DB_CONN_ALIAS}"
 echo "Application ID: ${APEX_APP_ID}"

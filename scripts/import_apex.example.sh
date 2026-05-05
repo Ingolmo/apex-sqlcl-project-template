@@ -9,6 +9,10 @@ set -euo pipefail
 : "${APEX_APP_ID:=APEX_APP_ID}"
 : "${APEX_EXPORT_DIR:=apex/core/f100}"
 
+echo "+------------------------------------+"
+echo "| Example: APEX import preparation   |"
+echo "+------------------------------------+"
+echo
 echo "APEX import example"
 echo "Connection alias: ${DB_CONN_ALIAS}"
 echo "Workspace: ${APEX_WORKSPACE}"
