@@ -1,0 +1,26 @@
+environment: dev
+
+steps:
+  - name: deploy-data-schema-core
+    path: db/data/core
+    description: Deploy core database objects for the data schema.
+
+  - name: deploy-app-schema-core
+    path: db/app/core
+    description: Deploy application schema objects.
+
+  - name: deploy-api-schema-core
+    path: db/api/core
+    description: Deploy API or ORDS-related database objects.
+
+  - name: deploy-cross-schema-objects
+    path: db/cross_schema/core
+    description: Deploy grants, synonyms and cross-schema dependencies.
+
+  - name: import-apex-main-application
+    path: apex/core/f100
+    description: Import the main APEX application.
+
+  - name: run-post-deploy
+    path: deploy/post_deploy
+    description: Run final validation or post-deployment scripts.
