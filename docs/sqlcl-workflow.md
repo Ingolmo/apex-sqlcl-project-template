@@ -19,16 +19,18 @@ The exact commands should be documented by each real project in `scripts/` and `
 
 ## Exporting APEX Applications
 
-APEX exports are easier to review when they are generated consistently, so that Git diffs stay readable and deployments are repeatable.
+APEX application source/export artefacts are easier to review when they are generated consistently, so that Git diffs stay readable and deployments are repeatable.
 
-Recommended export locations:
+Recommended application locations:
 
-- `apex/core/f100/`: main application export.
-- `apex/core/f200/`: optional secondary application export.
+- `apex/core/f100/`: source/export artefacts for the main application.
+- `apex/core/f200/`: source/export artefacts for an optional secondary application.
 - `apex/shared/`: shared APEX supporting artefacts, if any.
 - `overlays/.../apex/`: controlled APEX variations, only when the project explicitly uses overlays.
 
-Use placeholder values in examples:
+Depending on the Oracle APEX version and the chosen workflow, these folders may contain a classic SQL export, a SQLcl-generated split export, an APEXlang package, or another file-based representation of the application.
+
+Classic SQLcl export example using placeholder values:
 
 ```bash
 sql DEV_CONN_ALIAS
@@ -37,7 +39,9 @@ apex export -applicationid APEX_APP_ID -split -dir apex/core/f100
 
 Adapt the exact command to the SQLcl and APEX versions used by the project.
 
-Before committing APEX exports, review them for environment-specific URLs, authentication configuration, web credentials references, comments, sample data or other values that should not be promoted between environments.
+Before committing APEX source/export artefacts, review them for environment-specific URLs, authentication configuration, web credentials references, comments, sample data or other values that should not be promoted between environments.
+
+If a future workflow provides a packaged artefact such as a ZIP and an unpacked file-based representation, prefer the readable file-based representation for Git where supported. Keep package files for release or exchange purposes when they add value.
 
 ## Importing APEX Applications
 
@@ -115,7 +119,7 @@ If a project uses only one schema, document that decision and either simplify th
 
 Avoid automating deployment until the team has agreed:
 
-- Source of truth for APEX exports.
+- Source of truth for APEX application source/export artefacts.
 - Source of truth for database object changes.
 - Object ordering rules.
 - Environment configuration strategy.

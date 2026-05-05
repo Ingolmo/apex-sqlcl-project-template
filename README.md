@@ -1,12 +1,12 @@
 # Oracle APEX SQLcl Project Template
 
-Template repository for Oracle APEX projects using SQLcl, with a didactic folder structure for database objects, APEX exports, deployments, environment overlays and documentation.
+Template repository for Oracle APEX projects using SQLcl, with a didactic folder structure for database objects, APEX application source/export artefacts, deployments, environment overlays and documentation.
 
 ## Purpose
 
 This repository provides a starting structure for Oracle APEX projects that need to manage:
 
-- Oracle APEX application exports.
+- Oracle APEX application source/export artefacts.
 - Database objects split by schema responsibility.
 - SQLcl-based workflows.
 - Deployment manifests.
@@ -110,7 +110,7 @@ The exact internal structure can be adapted depending on whether the project use
 
 ### APEX layer
 
-The `apex/` folder contains Oracle APEX application exports.
+The `apex/` folder contains Oracle APEX application source/export artefacts.
 
 ```text
 apex/
@@ -122,11 +122,13 @@ apex/
 
 Recommended usage:
 
-- `apex/core/f100/`: main APEX application.
-- `apex/core/f200/`: optional secondary, back-office or administration application.
+- `apex/core/f100/`: source/export artefacts for the main APEX application.
+- `apex/core/f200/`: source/export artefacts for an optional secondary, back-office or administration application.
 - `apex/shared/`: shared APEX-related artefacts, supporting files or documentation.
 
-In most projects, application exports should be generated consistently using SQLcl or another agreed export mechanism.
+Depending on the Oracle APEX version and the chosen workflow, an application folder may contain a classic SQL export, a SQLcl-generated split export, an APEXlang package, or another file-based representation of the application. The application folder should remain stable even if the export format evolves.
+
+When a format can be stored either as a package file or as readable files, prefer the readable file-based representation for Git review and diffing. Package files can still be useful as release or exchange artefacts.
 
 ### Overlays
 

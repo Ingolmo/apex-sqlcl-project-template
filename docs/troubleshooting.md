@@ -26,22 +26,24 @@ If a folder disappears after clone, check whether it was empty and had no `.gitk
 
 If a folder is not needed in a real project, it can be removed deliberately. Document that simplification if it affects the team workflow.
 
-## APEX Export Issues
+## APEX Source/Export Issues
 
-Problem: exports create large, noisy diffs.
+Problem: APEX source/export artefacts create large, noisy diffs.
 
 Possible causes:
 
 - Different SQLcl or APEX export options.
 - Exporting from different APEX versions.
-- Inconsistent split export settings.
+- Inconsistent split export or file-based export settings.
 - Environment-specific values stored inside the application.
+- Committing only an opaque package file when a readable file-based representation is available.
 
 Mitigation:
 
 - Agree one export command.
 - Export from a known source environment.
-- Store exports under `apex/core/f100` or the agreed application folder.
+- Store source/export artefacts under `apex/core/f100` or the agreed application folder.
+- Prefer readable file-based artefacts for Git review when the chosen APEX workflow supports them.
 - Review whether substitutions or environment values should move to configuration.
 
 Problem: import fails because objects are missing.
@@ -99,7 +101,7 @@ Problem: a core release unexpectedly changes environment-specific behaviour.
 
 Possible causes:
 
-- Environment URLs committed into core APEX exports.
+- Environment URLs committed into core APEX source/export artefacts.
 - Customer-specific seed data placed under `db/*/seed` instead of `overlays/customers/`.
 - Production-only changes mixed with generic database changes.
 

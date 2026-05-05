@@ -74,7 +74,7 @@ Before adding automation, record these decisions in the project documentation:
 - Which database schemas are used.
 - Which schema owns data, application logic, APIs and cross-schema permissions.
 - Which APEX application IDs are reserved.
-- How APEX exports will be generated.
+- How APEX application source/export artefacts will be generated.
 - Whether the project uses plain SQL scripts, SQLcl Projects, Liquibase, or a combination.
 - Which environments exist and who can deploy to them.
 - Whether overlays are needed, and what they are allowed to contain.
@@ -93,7 +93,7 @@ Do not commit:
 - Local `.env` files.
 - Personal SQLcl configuration.
 - Generated logs that may contain sensitive data.
-- APEX exports containing real credentials, customer data or environment-only sensitive values.
+- APEX source/export artefacts containing real credentials, customer data or environment-only sensitive values.
 
 Use safe examples such as `.env.example` files and placeholder names.
 

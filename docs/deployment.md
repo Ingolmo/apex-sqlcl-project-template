@@ -102,7 +102,7 @@ Typical inputs:
 - `APEX_WORKSPACE=MY_WORKSPACE`
 - `APEX_APP_ID=APEX_APP_ID`
 - SQLcl connection alias such as `DEV_CONN_ALIAS`
-- Export folder such as `apex/core/f100`
+- Source/export folder such as `apex/core/f100`
 
 Do not assume that every deployment imports every APEX application. Some releases may contain only database changes.
 

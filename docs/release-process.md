@@ -13,7 +13,7 @@ Template release:
 Project release:
 
 - A release of a real Oracle APEX project created from this template.
-- May include database objects, APEX exports, configuration examples, overlays and deployment manifests.
+- May include database objects, APEX source/export artefacts, configuration examples, overlays and deployment manifests.
 - Should be tied to a target environment and deployment record.
 
 Keep these two release histories separate once a real project has been created from the template.
@@ -43,7 +43,7 @@ Before creating a release:
 - Confirm the target commit.
 - Confirm the deployment manifest, if used.
 - Review database changes.
-- Review APEX exports.
+- Review APEX source/export artefacts.
 - Review seed and reference data.
 - Review overlays.
 - Confirm no secrets were committed.
